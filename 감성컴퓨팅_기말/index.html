@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MoodMirror AI</title>
+</head>
+
+<body>
+
+<h1>😊 MoodMirror AI</h1>
+
+<h2>실시간 카메라</h2>
+
+<video
+id="webcam"
+width="400"
+autoplay
+playsinline>
+</video>
+
+<h2>현재 감정</h2>
+
+<p id="emotion">😊 행복</p>
+
+<button onclick="changeEmotion()">
+감정 분석
+</button>
+
+<h3>감정 기록</h3>
+
+<ul id="history"></ul>
+
+<h3>추천 활동</h3>
+
+<p id="recommend">
+☕ 따뜻한 차 마시기
+</p>
+
+<script>
+
+const video =
+document.getElementById("webcam");
+
+let emotionHistory = [];
+
+navigator.mediaDevices.getUserMedia({
+video:true
+})
+.then((stream)=>{
+video.srcObject = stream;
+})
+.catch((err)=>{
+console.log(err);
+});
+
+function changeEmotion(){
+
+const emotions = [
+
+{
+emotion:"😊 행복",
+recommend:"🎵 좋아하는 음악 듣기"
+},
+
+{
+emotion:"😢 슬픔",
+recommend:"☕ 따뜻한 차 마시기"
+},
+
+{
+emotion:"😡 화남",
+recommend:"🚶 산책하기"
+},
+
+{
+emotion:"😰 스트레스",
+recommend:"🧘 심호흡 5회 하기"
+}
+
+];
+
+const randomEmotion =
+emotions[
+Math.floor(
+Math.random()*emotions.length
+)
+];
+
+document.getElementById("emotion")
+.innerText=randomEmotion.emotion;
+
+document.getElementById("recommend")
+.innerText=randomEmotion.recommend;
+
+emotionHistory.push(randomEmotion.emotion);
+
+let historyHtml = "";
+
+for(let i=0;i<emotionHistory.length;i++){
+
+    historyHtml +=
+    "<li>" + emotionHistory[i] + "</li>";
+
+}
+
+document.getElementById("history")
+.innerHTML = historyHtml;
+
+}
+
+</script>
+
+</body>
+</html>
